@@ -1,89 +1,87 @@
-# 🚀 Prueba Técnica - Desarrollador React Native Semi-Senior
+# Home Power - Prueba Frontend
 
-## 📌 Descripción
-Bienvenido a la prueba técnica para el puesto de **Desarrollador React Native Semi-Senior**. En esta prueba, deberás desarrollar una aplicación móvil en **React Native** que consuma una API pública y muestre una lista de usuarios con detalles adicionales.
+Esta aplicación muestra una lista de usuarios obtenidos de la API JSONPlaceholder y permite ver información detallada de cada uno.
 
----
+## 📱 Características implementadas
 
-## 🎯 Objetivos
-✅ Desarrollar una pantalla que consuma datos de una API pública.  
-✅ Implementar navegación entre pantallas.  
-✅ Manejar el estado global con **Redux** o **Zustand**.  
-✅ Aplicar buenas prácticas de código y estructura de archivos.  
-✅ Implementar pruebas unitarias con **Jest** y **React Testing Library**.  
+- **Pantalla de lista de usuarios**: Muestra nombre, email y avatar de cada usuario
+- **Pantalla de detalles**: Muestra información completa del usuario seleccionado
+- **Búsqueda**: Permite filtrar usuarios por nombre o email en tiempo real
+- **Paginación**: Carga usuarios en grupos con botón "Cargar más"
+- **Modo oscuro**: Permite cambiar entre tema claro y oscuro
+- **Manejo de errores**: Muestra mensajes de error y opción para reintentar
+- **Animaciones**: Transiciones suaves entre pantallas y elementos
+- **Persistencia de datos**: Guarda información con AsyncStorage y Redux Persist
 
----
+## 🛠️ Tecnologías utilizadas
 
-## 📖 Requisitos
-### 🖥 Tecnologías a utilizar
-- React Native con TypeScript.
-- Redux o Zustand para el manejo del estado global.
-- React Navigation para la gestión de pantallas.
-- Jest y React Testing Library para pruebas.
+- React Native con Expo
+- TypeScript para mayor seguridad en el código
+- Redux Toolkit para manejo del estado global
+- Redux Persist para guardar datos offline
+- React Navigation para la navegación entre pantallas
+- AsyncStorage para almacenamiento local
+- Jest y React Testing Library para pruebas
 
-### 🔗 API a utilizar
-Usaremos la API de **JSONPlaceholder** para obtener la lista de usuarios:
-📌 **Endpoint:** [`https://jsonplaceholder.typicode.com/users`](https://jsonplaceholder.typicode.com/users). 
+## 📂 Estructura del proyecto
 
----
+\`\`\`
+src/
+├── components/ # Componentes reutilizables
+├── context/ # Contextos de React
+├── navigation/ # Configuración de navegación
+├── screens/ # Pantallas principales
+├── store/ # Configuración de Redux y slices
+├── types/ # Definiciones de tipos TypeScript
+└── utils/ # Funciones de utilidad
+\`\`\`
 
-## 📌 Requisitos funcionales
-### 🏠 Pantalla principal
-✅ Mostrar una lista de usuarios obtenida de la API.  
-✅ Cada usuario debe mostrar: **Nombre, Correo Electrónico, Avatar (imagen genérica)**.  
-✅ Al hacer clic en un usuario, debe navegar a una **pantalla de detalles**.  
-✅ Uso de **styled-components o Tailwind CSS** para estilos.
+## 🚀 Instalación y ejecución
 
-### 📄 Pantalla de detalles
-✅ Mostrar información adicional del usuario: **Teléfono, Dirección, Empresa**.  
-✅ Desata tu creatividad, y muestra estos detalles de una forma agradable (Tarjetas, animaciones, efectos, etc.)  
-✅ Botón para regresar a la pantalla anterior.  
-✅ Uso de **styled-components o Tailwind CSS** para estilos.
+### Requisitos previos
 
-### ⭐ Extras (Opcional, Suma Puntos)
-✨ Agrega un campo de busqueda que permita filtrar en tiempo real por nombre o email.  
-✨ Cargar usuarios de forma paginada por 5 - 10 elementos (Scroll infinito, botones de carga, etc.).  
-✨ Agregar un loader para carga de datos (Carga de todos los usuarios, ingreso a pantalla de detalles, paginación).  
-✨ Manejo de errores para los estados de la respuesta de la API y reintentos.    
-✨ Implementación de **dark mode**.  
-✨ Animaciones para mejorar la UX en las pantallas.  
-✨ Manejo de caché con AsyncStorage.  
-✨ Describe brevemente en que escenarios utilizarias Expo y en cuales React Native CLI (Puedes agregarlo al README de tu fork).  
+- Node.js
+- Yarn
+- Expo CLI (`npm install -g expo-cli`)
 
----
+### Pasos para instalar
 
-## 🛠 Instalación y Configuración
-### 🔄 Realizar un Fork del Proyecto
-1. Hacer clic en el botón **Fork** en la parte superior derecha para crear una copia en tu cuenta de GitHub.
-2. Clonar el repositorio forkeado en tu máquina local:  
-   ```bash
-   git clone https://github.com/HomePower-Co/prueba-fontend.git
-   ```  
-3. Crea una nueva rama con tu nombre o un identificador para tu solución  
-   ```bash
-   git checkout -b [tu-nombre-o-identificador]
-   ```  
-4. Desarrolla tu solución en la rama creada  
-5. Una vez finalizado, sube tus cambios a tu repositorio y abre un Pull Request (PR) hacia este repositorio.
-6. Asegúrate de incluir una breve descripción en el PR explicando tu enfoque y decisiones técnicas.
-7. Puedes usar IA o cualquier recurso que consideres necesario, sin embargo ten presente que podrías ser requerido para sustentar tu solución.  
+1. Instalar dependencias con Yarn
+   \`\`\`
+   cd home-power-prueba-fontend
+   yarn install
+   \`\`\`
 
----
+2. Iniciar el servidor de desarrollo
+   \`\`\`
+   yarn start
+   \`\`\`
 
-## 📂 Estructura del Proyecto
-Considera buenas practicas para estructurar tu proyecto de tal forma que pueda ser escalable, modular y organizado.  
+3. Escanear el código QR con la app Expo Go en tu dispositivo o usar un emulador
 
----
+## 🧪 Pruebas
 
-## 📅 Entrega
-🕒 **Tiempo estimado:** 2-4 horas.  
-📂 **Formato de entrega:**
-1. Haz un Pull Request con tu código.  
-2. Asegurate de que la navegacion y los consumos esten todos funcionales.  
-3. Si tienes comentarios o explicaciones, agrégalas en el README.md de tu fork. Incluye adicionalmente instrucciones sobre como ejecutar tu proyecto.
+He implementado pruebas unitarias para los componentes principales y el estado de Redux. Para ejecutarlas:
 
-   **NOTA**: Nos interesa que puedas contar con el tiempo suficiente para realizar la prueba. Por esto, esperamos que puedas completarla en ***2-4 horas***, sin embargo puedes tomarte hasta ***24 horas*** en compartirnos tu solución
+\`\`\`
+yarn test
+\`\`\`
 
----
+Para la parte de pruebas, recibí apoyo de IA (Claude IA) para estructurar mejor los tests y resolver algunos problemas con los mocks de React Native, especialmente para componentes complejos como las pantallas principales.
 
-🚀 ¡Exitos! Estaremos pendientes para ver tu solución! 😊
+## 📝 Expo vs React Native CLI
+
+### Cuándo usar Expo:
+
+- **Desarrollo rápido**: Expo facilita empezar rápido sin configuraciones complicadas
+- **Pruebas en dispositivo**: Permite probar en dispositivos físicos fácilmente con Expo Go
+- **Proyectos pequeños/medianos**: Ideal para apps que no necesitan muchas funciones nativas
+
+### Cuándo usar React Native CLI:
+
+- **Acceso nativo**: Cuando necesitas acceder a código nativo o usar módulos no soportados por Expo
+- **Personalización**: Si necesitas configuraciones específicas a nivel nativo
+- **Rendimiento**: Para apps que requieren optimizaciones de rendimiento avanzadas
+- **Integraciones complejas**: Cuando trabajas con servicios externos que requieren código nativo
+
+Para este proyecto, elegí Expo porque permite un desarrollo más rápido y facilita las pruebas, además de que las funcionalidades requeridas están bien cubiertas por las APIs que ofrece Expo y es una prueba realmente pequeña que pienso que necesitaba la configuración extensa que requiere React Native CLI, pero estoy en la capacidad de desarollarlo de cualquiera de las dos formas.
