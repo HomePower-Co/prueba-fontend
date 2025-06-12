@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "types": [
+      "jest",
+      "react-native"
+    ],
+    "jsx": "react",
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "extends": "expo/tsconfig.base"
+}
