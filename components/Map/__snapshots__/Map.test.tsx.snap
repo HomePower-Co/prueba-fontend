@@ -1,0 +1,123 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Map Component <Map /> matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "backgroundColor": "#fff",
+      },
+      {
+        "borderRadius": 12,
+        "height": 200,
+        "marginTop": 16,
+        "overflow": "hidden",
+        "width": "100%",
+      },
+    ]
+  }
+>
+  <AIRMap
+    initialRegion={
+      {
+        "latitude": -37.3159,
+        "latitudeDelta": 0.01,
+        "longitude": 81.1496,
+        "longitudeDelta": 0.01,
+      }
+    }
+    onChange={[Function]}
+    onMapReady={[Function]}
+    region={null}
+    scrollEnabled={false}
+    style={
+      {
+        "height": "100%",
+        "width": "100%",
+      }
+    }
+    zoomEnabled={false}
+  >
+    <AIRMapMarker
+      coordinate={
+        {
+          "latitude": -37.3159,
+          "longitude": 81.1496,
+        }
+      }
+      onPress={[Function]}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+            "position": "absolute",
+          },
+          undefined,
+        ]
+      }
+      title="Leanne Graham"
+    />
+  </AIRMap>
+</View>
+`;
+
+exports[`Map Component matches snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "backgroundColor": "#fff",
+      },
+      {
+        "borderRadius": 12,
+        "height": 200,
+        "marginTop": 16,
+        "overflow": "hidden",
+        "width": "100%",
+      },
+    ]
+  }
+>
+  <AIRMap
+    initialRegion={
+      {
+        "latitude": -37.3159,
+        "latitudeDelta": 0.01,
+        "longitude": 81.1496,
+        "longitudeDelta": 0.01,
+      }
+    }
+    onChange={[Function]}
+    onMapReady={[Function]}
+    region={null}
+    scrollEnabled={false}
+    style={
+      {
+        "height": "100%",
+        "width": "100%",
+      }
+    }
+    zoomEnabled={false}
+  >
+    <AIRMapMarker
+      coordinate={
+        {
+          "latitude": -37.3159,
+          "longitude": 81.1496,
+        }
+      }
+      onPress={[Function]}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+            "position": "absolute",
+          },
+          undefined,
+        ]
+      }
+      title="Leanne Graham"
+    />
+  </AIRMap>
+</View>
+`;

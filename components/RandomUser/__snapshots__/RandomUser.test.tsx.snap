@@ -1,0 +1,184 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`RandomUser Component matches snapshot 1`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  collapsable={false}
+  focusable={true}
+  href="./user/1"
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  role="link"
+>
+  <View
+    collapsable={false}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#fff",
+        "borderRadius": 18,
+        "elevation": 3,
+        "marginHorizontal": 4,
+        "paddingHorizontal": 8,
+        "paddingVertical": 16,
+        "shadowColor": "#000",
+        "shadowOffset": {
+          "height": 2,
+          "width": 0,
+        },
+        "shadowOpacity": 0.08,
+        "shadowRadius": 8,
+        "transform": [
+          {
+            "scale": 1,
+          },
+        ],
+        "width": 120,
+      }
+    }
+  >
+    <ViewManagerAdapter_ExpoImage
+      borderColor={4292927712}
+      borderRadius={28}
+      borderWidth={2}
+      containerViewRef={"[React.ref]"}
+      contentFit="cover"
+      contentPosition={
+        {
+          "left": "50%",
+          "top": "50%",
+        }
+      }
+      height={56}
+      marginBottom={8}
+      nativeViewRef={"[React.ref]"}
+      onError={[Function]}
+      onLoad={[Function]}
+      onLoadStart={[Function]}
+      onProgress={[Function]}
+      placeholder={[]}
+      source={
+        [
+          {
+            "uri": "https://avatar.iran.liara.run/public/1.jpg",
+          },
+        ]
+      }
+      style={
+        {
+          "borderColor": "#e0e0e0",
+          "borderRadius": 28,
+          "borderWidth": 2,
+          "height": 56,
+          "marginBottom": 8,
+          "width": 56,
+        }
+      }
+      transition={null}
+      width={56}
+    />
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "color": "#11181C",
+          },
+          {
+            "fontSize": 16,
+            "lineHeight": 24,
+          },
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          {
+            "color": "#222",
+            "fontSize": 14,
+            "fontWeight": "bold",
+            "marginBottom": 2,
+            "textAlign": "center",
+          },
+        ]
+      }
+    >
+      Leanne Graham
+    </Text>
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "color": "#11181C",
+          },
+          {
+            "fontSize": 16,
+            "lineHeight": 24,
+          },
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          {
+            "color": "#666",
+            "fontSize": 12,
+            "marginBottom": 2,
+            "textAlign": "center",
+          },
+        ]
+      }
+    >
+      Romaguera-Crona
+    </Text>
+    <Text
+      numberOfLines={1}
+      style={
+        [
+          {
+            "color": "#11181C",
+          },
+          {
+            "fontSize": 16,
+            "lineHeight": 24,
+          },
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          {
+            "color": "#888",
+            "fontSize": 11,
+            "textAlign": "center",
+          },
+        ]
+      }
+    >
+      Sincere@april.biz
+    </Text>
+  </View>
+</View>
+`;
