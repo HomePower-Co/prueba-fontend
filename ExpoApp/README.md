@@ -131,13 +131,25 @@ src/
 
 ### Comandos Disponibles
 
-```
+```bash
 npm start # Iniciar servidor de desarrollo
+```
+```bash
 npm run android # Ejecutar en Android
+```
+```bash
 npm run ios # Ejecutar en iOS
+````
+```bash
 npm run web # Ejecutar en web
+```
+```bash
 npm test # Ejecutar tests unitarios
+```
+```bash
 npm run test:watch # Tests en modo watch
+```
+```bash
 npm run test:coverage # Tests con cobertura
 ```
 
