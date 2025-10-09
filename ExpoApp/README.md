@@ -41,16 +41,30 @@ ___
 ## Arquitectura
 
 ### Estructura de carpetas
-<details> 
+<details>
+<summary>Ver estructura</summary>
+
 ```
 src/
-├── __tests__ # Modo espejo de la arquitectura del sistema - solo pruebas
-├── adapters/           # Adaptadores para transformar datos
+├── _tests/            # Modo espejo de la arquitectura - solo pruebas
+│   ├── adapters/
+│   ├── components/
+│   ├── infrastructure/repositories/
+│   ├── interfaces/repositories/
+│   ├── navigation/
+│   ├── screens/
+│   ├── shared/utils/
+│   ├── store/
+│   └── use-cases/
+├── adapters/          # Adaptadores para transformar datos
 │   └── UserAdapter.ts
-├── components/         # Componentes reutilizables
+├── components/        # Componentes reutilizables
+│   ├── LoadingMoreIndicator.tsx
 │   ├── LoadingSpinner.tsx
-│   ├── UserCard.tsx
-│   └── SearchBar.tsx
+│   ├── SearchBar.tsx
+│   ├── ThemeProvider.tsx
+│   ├── ThemeToggle.tsx
+│   └── UserCard.tsx
 ├── entities/          # Entidades de dominio
 │   └── User.ts
 ├── infrastructure/    # Implementaciones externas
@@ -61,21 +75,28 @@ src/
 │       └── IUserRepository.ts
 ├── navigation/        # Configuración de navegación
 │   └── AppNavigator.tsx
-├── screens/          # Pantallas de la aplicación
+├── screens/           # Pantallas de la aplicación
 │   ├── UsersListScreen.tsx
 │   └── UserDetailsScreen.tsx
-├── shared/           # Utilidades compartidas
+├── shared/            # Utilidades compartidas
 │   ├── constants/
+│   │   ├── Pagination.ts
 │   │   └── index.ts
+│   ├── theme/
+│   │   └── Theme.ts
 │   └── utils/
 │       ├── avatarUtils.ts
 │       └── userUtils.ts
-├── store/            # Estado global con Zustand
+├── store/             # Estado global con Zustand
+│   ├── useThemeStore.ts
 │   └── useUsersStore.ts
-└── use-cases/        # Casos de uso
+└── use-cases/         # Casos de uso
+    ├── GetUserByIdUseCase.ts
+    ├── GetUsersPaginatedUseCase.ts
     ├── GetUsersUseCase.ts
-    └── GetUserByIdUseCase.ts
+    └── SearchUsersUseCase.ts
 ```
+
 </details>
 
 ### Principios Aplicados
@@ -109,13 +130,16 @@ src/
 4. Escanear QR con Expo Go o presionar 'a' para Android
 
 ### Comandos Disponibles
-- `npm start` - Iniciar servidor de desarrollo
-- `npm run android` - Ejecutar en Android
-- `npm run ios` - Ejecutar en iOS
-- `npm run web` - Ejecutar en web
-- `npm test` - Ejecutar tests unitarios
-- `npm run test:watch` - Tests en modo watch
-- `npm run test:coverage` - Tests con cobertura
+
+```
+npm start # Iniciar servidor de desarrollo
+npm run android # Ejecutar en Android
+npm run ios # Ejecutar en iOS
+npm run web # Ejecutar en web
+npm test # Ejecutar tests unitarios
+npm run test:watch # Tests en modo watch
+npm run test:coverage # Tests con cobertura
+```
 
 ## API Integration
 - **Endpoint**: https://jsonplaceholder.typicode.com/users
