@@ -13,9 +13,6 @@ Aplicación móvil desarrollada en React Native con Expo que consume la API de J
 ![JSONPlaceholder API](https://img.shields.io/badge/API-JSONPlaceholder-29b6f6?logo=json&logoColor=white)
 
 
-![Aplicacion screen](./docs/images/screen.jpeg) 
-
-
 ![Gif aplicacion](./docs/images/GIF.gif)
 ___
 
@@ -25,8 +22,8 @@ ___
 - [TypeScript](https://www.typescriptlang.org/)
 - [Zustand](https://zustand-demo.pmnd.rs/)
 - [React Navigation](https://reactnavigation.org/)
-
-- [https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/)
+- [styled-components](https://styled-components.com/)
+- [JSONPlaceholder](https://jsonplaceholder.typicode.com/users)
 
 ## Características Implementadas (MVP)
 
