@@ -16,7 +16,12 @@ const Button = styled.TouchableOpacity`
 `;
 
 const ThemeToggle: React.FC<ThemeToggleProps> = ({ onPress, isDark }) => (
-  <Button onPress={onPress} activeOpacity={0.7}>
+  <Button
+    onPress={onPress}
+    activeOpacity={0.7}
+    accessibilityRole="button"
+    accessibilityLabel={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+  >
     <Ionicons name={isDark ? 'sunny' : 'moon'} size={24} color="#FFFFFF" />
   </Button>
 );

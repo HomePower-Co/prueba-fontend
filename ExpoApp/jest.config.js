@@ -15,5 +15,6 @@ module.exports = {
   testMatch: [
     '<rootDir>/src/**/__tests__/**/*.{ts,tsx}',
     '<rootDir>/src/**/?(*.)(spec|test).{ts,tsx}',
+    '<rootDir>/src/_tests/**/*.{ts,tsx}',
   ],
 };

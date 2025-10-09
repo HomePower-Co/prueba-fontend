@@ -1,4 +1,4 @@
-import { GetUsersPaginatedUseCase } from '../GetUsersPaginatedUseCase';
+import { GetUsersPaginatedUseCase } from '../../use-cases/GetUsersPaginatedUseCase';
 import { IUserRepository } from '../../interfaces/repositories/IUserRepository';
 import { User } from '../../entities/User';
 
@@ -22,21 +22,8 @@ describe('GetUsersPaginatedUseCase', () => {
     email: `user${index + 1}@example.com`,
     phone: `123-456-${String(index + 1).padStart(4, '0')}`,
     website: `user${index + 1}.com`,
-    address: {
-      street: `${index + 1} Main St`,
-      suite: `Apt ${index + 1}`,
-      city: 'Test City',
-      zipcode: '12345',
-      geo: {
-        lat: '0.0000',
-        lng: '0.0000',
-      },
-    },
-    company: {
-      name: `Company ${index + 1}`,
-      catchPhrase: 'Test catch phrase',
-      bs: 'Test bs',
-    },
+    address: { street: `${index + 1} Main St`, suite: `Apt ${index + 1}`, city: 'Test City', zipcode: '12345', geo: { lat: '0.0000', lng: '0.0000' } },
+    company: { name: `Company ${index + 1}`, catchPhrase: 'Test catch phrase', bs: 'Test bs' },
   }));
 
   describe('execute', () => {
@@ -45,10 +32,7 @@ describe('GetUsersPaginatedUseCase', () => {
     });
 
     it('Debe retornar la primera página de usuarios', async () => {
-      const result = await getUsersPaginatedUseCase.execute({
-        page: 1,
-        limit: 10,
-      });
+      const result = await getUsersPaginatedUseCase.execute({ page: 1, limit: 10 });
 
       expect(result.users).toHaveLength(10);
       expect(result.users[0].id).toBe(1);
@@ -59,10 +43,7 @@ describe('GetUsersPaginatedUseCase', () => {
     });
 
     it('Debe retornar la segunda página de usuarios', async () => {
-      const result = await getUsersPaginatedUseCase.execute({
-        page: 2,
-        limit: 10,
-      });
+      const result = await getUsersPaginatedUseCase.execute({ page: 2, limit: 10 });
 
       expect(result.users).toHaveLength(10);
       expect(result.users[0].id).toBe(11);
@@ -71,11 +52,8 @@ describe('GetUsersPaginatedUseCase', () => {
       expect(result.totalCount).toBe(25);
     });
 
-    it('Debe retornar la última página de usuarios con hasMore false', async () => {
-      const result = await getUsersPaginatedUseCase.execute({
-        page: 3,
-        limit: 10,
-      });
+    it('Debe retornar la última página (hasMore false)', async () => {
+      const result = await getUsersPaginatedUseCase.execute({ page: 3, limit: 10 });
 
       expect(result.users).toHaveLength(5);
       expect(result.users[0].id).toBe(21);
@@ -84,11 +62,8 @@ describe('GetUsersPaginatedUseCase', () => {
       expect(result.totalCount).toBe(25);
     });
 
-    it('Debe retornar un array vacío cuando la página está más allá de los datos disponibles', async () => {
-      const result = await getUsersPaginatedUseCase.execute({
-        page: 4,
-        limit: 10,
-      });
+    it('Debe retornar vacío cuando la página está más allá de los datos', async () => {
+      const result = await getUsersPaginatedUseCase.execute({ page: 4, limit: 10 });
 
       expect(result.users).toHaveLength(0);
       expect(result.hasMore).toBe(false);
@@ -96,10 +71,7 @@ describe('GetUsersPaginatedUseCase', () => {
     });
 
     it('Debe manejar un límite personalizado', async () => {
-      const result = await getUsersPaginatedUseCase.execute({
-        page: 1,
-        limit: 5,
-      });
+      const result = await getUsersPaginatedUseCase.execute({ page: 1, limit: 5 });
 
       expect(result.users).toHaveLength(5);
       expect(result.users[0].id).toBe(1);
@@ -108,27 +80,19 @@ describe('GetUsersPaginatedUseCase', () => {
       expect(result.totalCount).toBe(25);
     });
 
-    it('Debe manejar un límite mayor que el número total de usuarios', async () => {
-      const result = await getUsersPaginatedUseCase.execute({
-        page: 1,
-        limit: 50,
-      });
+    it('Debe manejar un límite mayor que el total de usuarios', async () => {
+      const result = await getUsersPaginatedUseCase.execute({ page: 1, limit: 50 });
 
       expect(result.users).toHaveLength(25);
       expect(result.hasMore).toBe(false);
       expect(result.totalCount).toBe(25);
     });
 
-    it('Debe lanzar un error cuando el repositorio falla', async () => {
+    it('Debe propagar error cuando el repositorio falla', async () => {
       const error = new Error('Repository error');
-      mockUserRepository.getUsers.mockRejectedValue(error);
+      mockUserRepository.getUsers.mockRejectedValueOnce(error);
 
-      await expect(
-        getUsersPaginatedUseCase.execute({
-          page: 1,
-          limit: 10,
-        })
-      ).rejects.toThrow('Repository error');
+      await expect(getUsersPaginatedUseCase.execute({ page: 1, limit: 10 })).rejects.toThrow('Repository error');
     });
   });
 });

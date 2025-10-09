@@ -44,6 +44,7 @@ ___
 <details> 
 ```
 src/
+├── __tests__ # Modo espejo de la arquitectura del sistema - solo pruebas
 ├── adapters/           # Adaptadores para transformar datos
 │   └── UserAdapter.ts
 ├── components/         # Componentes reutilizables

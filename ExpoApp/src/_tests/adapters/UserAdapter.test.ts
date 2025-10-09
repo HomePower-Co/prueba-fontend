@@ -1,4 +1,4 @@
-import { UserAdapter } from '../UserAdapter';
+import { UserAdapter } from '../../adapters/UserAdapter';
 import { ApiUserResponse } from '../../infrastructure/api/ApiTypes';
 
 describe('UserAdapter', () => {
@@ -14,10 +14,7 @@ describe('UserAdapter', () => {
       suite: 'Apt. 556',
       city: 'Gwenborough',
       zipcode: '92998-3874',
-      geo: {
-        lat: '-37.3159',
-        lng: '81.1496',
-      },
+      geo: { lat: '-37.3159', lng: '81.1496' },
     },
     company: {
       name: 'Romaguera-Crona',
@@ -29,7 +26,6 @@ describe('UserAdapter', () => {
   describe('fromApiResponse', () => {
     it('Debe transformar un usuario API en un usuario de dominio', () => {
       const result = UserAdapter.fromApiResponse(mockApiUser);
-
       expect(result).toEqual({
         id: 1,
         name: 'John Doe',
@@ -42,10 +38,7 @@ describe('UserAdapter', () => {
           suite: 'Apt. 556',
           city: 'Gwenborough',
           zipcode: '92998-3874',
-          geo: {
-            lat: '-37.3159',
-            lng: '81.1496',
-          },
+          geo: { lat: '-37.3159', lng: '81.1496' },
         },
         company: {
           name: 'Romaguera-Crona',
@@ -68,10 +61,7 @@ describe('UserAdapter', () => {
           suite: 'Suite 100',
           city: 'New York',
           zipcode: '10001',
-          geo: {
-            lat: '40.7128',
-            lng: '-74.0060',
-          },
+          geo: { lat: '40.7128', lng: '-74.0060' },
         },
         company: {
           name: 'Tech Solutions Inc',
@@ -81,7 +71,6 @@ describe('UserAdapter', () => {
       };
 
       const result = UserAdapter.fromApiResponse(differentApiUser);
-
       expect(result.id).toBe(2);
       expect(result.name).toBe('Jane Smith');
       expect(result.email).toBe('jane@test.com');
@@ -93,7 +82,6 @@ describe('UserAdapter', () => {
   describe('fromApiResponseList', () => {
     it('Debe transformar un array de usuarios API en un array de usuarios de dominio', () => {
       const mockApiUsers = [mockApiUser, { ...mockApiUser, id: 2, name: 'Jane Doe' }];
-      
       const result = UserAdapter.fromApiResponseList(mockApiUsers);
 
       expect(result).toHaveLength(2);
@@ -105,13 +93,11 @@ describe('UserAdapter', () => {
 
     it('Debe retornar un array vacío cuando la entrada está vacía', () => {
       const result = UserAdapter.fromApiResponseList([]);
-
       expect(result).toEqual([]);
     });
 
     it('Debe manejar un usuario en el array', () => {
       const result = UserAdapter.fromApiResponseList([mockApiUser]);
-
       expect(result).toHaveLength(1);
       expect(result[0].id).toBe(1);
       expect(result[0].name).toBe('John Doe');
