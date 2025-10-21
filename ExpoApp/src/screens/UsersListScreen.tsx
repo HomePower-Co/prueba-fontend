@@ -1,13 +1,17 @@
 import React, { useEffect } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import styled from 'styled-components/native';
+
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../shared/types/Navigation';
 import { useUsersStore } from '../store/useUsersStore';
+
 import UserCard from '../components/UserCard';
 import LoadingSpinner from '../components/LoadingSpinner';
 import LoadingMoreIndicator from '../components/LoadingMoreIndicator';
 import SearchBar from '../components/SearchBar';
+
+import { User } from '../entities/User';
 
 type UsersListScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'UsersList'>;
 
@@ -16,6 +20,7 @@ interface UsersListScreenProps {
 }
 
 const UsersListScreen: React.FC<UsersListScreenProps> = ({ navigation }) => {
+  // store
   const {
     users,
     loading,
@@ -35,7 +40,7 @@ const UsersListScreen: React.FC<UsersListScreenProps> = ({ navigation }) => {
     fetchUsers();
   }, [fetchUsers]);
 
-  const handleUserPress = (user: any) => {
+  const handleUserPress = (user: User) => {
     navigation.navigate('UserDetails', { user });
   };
 
@@ -69,7 +74,7 @@ const UsersListScreen: React.FC<UsersListScreenProps> = ({ navigation }) => {
     );
   }
 
-  const renderUser = ({ item }: { item: any }) => (
+  const renderUser = ({ item }: { item: User }) => (
     <UserCard user={item} onPress={() => handleUserPress(item)} />
   );
 
